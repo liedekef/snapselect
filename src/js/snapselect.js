@@ -347,7 +347,7 @@
             document.querySelectorAll(`label[for="${this.select.id}"]`).forEach(label => {
                 label.addEventListener('click', (e) => {
                     e.preventDefault();
-                    this._selectedContainer.focus();
+                    this._toggleDropdown(e);
                 });
             });
         }
