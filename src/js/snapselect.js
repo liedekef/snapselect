@@ -139,6 +139,8 @@
             this._selectedContainer = null;
             this._itemsContainer = null;
             if (this.select && this.select._snapselect === this) this.select._snapselect = null;
+            document.removeEventListener('click', this._labelHandler);
+            this._labelHandler = null;
             this.select = null;
         }
 
@@ -344,12 +346,13 @@
         // ── Label wiring ───────────────────────────────────────────────────────────
         _wireLabels() {
             if (!this.select.id) return;
-            document.querySelectorAll(`label[for="${this.select.id}"]`).forEach(label => {
-                label.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    this._toggleDropdown(e);
-                });
-            });
+            this._labelHandler = (e) => {
+                const label = e.target.closest?.('label');
+                if (!label || !this.select || label.htmlFor !== this.select.id) return;
+                e.preventDefault();
+                this._toggleDropdown(e);
+            };
+            document.addEventListener('click', this._labelHandler);
         }
 
         // ── Form validation ────────────────────────────────────────────────────────
