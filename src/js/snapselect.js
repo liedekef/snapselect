@@ -568,7 +568,7 @@
                 const removeBtn = document.createElement('span');
                 removeBtn.classList.add('snap-select-clear-all');
                 removeBtn.textContent = '×';
-                removeBtn.style.float = 'right';
+                removeBtn.style.float = getComputedStyle(select).direction === 'rtl' ? 'left' : 'right';
                 removeBtn.setAttribute('aria-label', 'Clear selection');
                 removeBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
@@ -711,12 +711,7 @@
             }
 
             const dr = this._itemsContainer.getBoundingClientRect();
-            if (isRtl) {
-                if (dr.left < 0) {
-                    this._itemsContainer.style.left = '10px';
-                    this._itemsContainer.style.right = 'auto';
-                }
-            } else if (dr.right > window.innerWidth) {
+            if (!isRtl && dr.right > window.innerWidth) {
                 this._itemsContainer.style.left = `${Math.max(10, window.innerWidth - dr.width - 10)}px`;
                 this._itemsContainer.style.right = 'auto';
             }
