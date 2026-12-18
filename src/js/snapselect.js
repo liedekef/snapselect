@@ -686,11 +686,21 @@
             const scrollTop  = window.pageYOffset  || document.documentElement.scrollTop;
             const scrollLeft = window.pageXOffset  || document.documentElement.scrollLeft;
 
-            let left = rect.left   + scrollLeft;
-            let top  = rect.bottom + scrollTop;
+            const isRtl = getComputedStyle(this.select).direction === 'rtl';
+
+            let left, right;
+            if (isRtl) {
+                right = `${window.innerWidth - rect.right}px`;
+                left  = 'auto';
+            } else {
+                left  = `${rect.left + scrollLeft}px`;
+                right = 'auto';
+            }
+
+            let top = `${rect.bottom + scrollTop}px`;
 
             Object.assign(this._itemsContainer.style, {
-                position: 'absolute', left: `${left}px`, top: `${top}px`,
+                position: 'absolute', left, right, top,
                 width: 'fit-content', minWidth: `${rect.width}px`,
                 boxSizing: 'border-box', zIndex: '10000',
             });
@@ -701,8 +711,14 @@
             }
 
             const dr = this._itemsContainer.getBoundingClientRect();
-            if (dr.right > window.innerWidth) {
+            if (isRtl) {
+                if (dr.left < 0) {
+                    this._itemsContainer.style.left = '10px';
+                    this._itemsContainer.style.right = 'auto';
+                }
+            } else if (dr.right > window.innerWidth) {
                 this._itemsContainer.style.left = `${Math.max(10, window.innerWidth - dr.width - 10)}px`;
+                this._itemsContainer.style.right = 'auto';
             }
         }
 
