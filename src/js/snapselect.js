@@ -688,22 +688,19 @@
 
             const isRtl = getComputedStyle(this.select).direction === 'rtl';
 
-            let left, right;
-            if (isRtl) {
-                right = `${window.innerWidth - rect.right}px`;
-                left  = 'auto';
-            } else {
-                left  = `${rect.left + scrollLeft}px`;
-                right = 'auto';
-            }
-
             let top = `${rect.bottom + scrollTop}px`;
 
             Object.assign(this._itemsContainer.style, {
-                position: 'absolute', left, right, top,
+                position: 'absolute', left: `${rect.left + scrollLeft}px`, right: 'auto', top,
                 width: 'fit-content', minWidth: `${rect.width}px`,
                 boxSizing: 'border-box', zIndex: '10000',
             });
+
+            // RTL: align the dropdown's right edge with the select's right edge.
+            // Done via left (not right), so scrollbar width doesn't matter.
+            if (isRtl) {
+                this._itemsContainer.style.left = `${rect.right + scrollLeft - this._itemsContainer.offsetWidth}px`;
+            }
 
             const dh = this._itemsContainer.offsetHeight;
             if (window.innerHeight - rect.bottom < dh && rect.top >= dh) {
