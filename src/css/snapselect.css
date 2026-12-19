@@ -25,7 +25,8 @@
 /* Style of the selected container */
 .snap-select-selected {
     background-color: #fff;
-    padding: 0.375rem 0 0.375rem 0.75rem;
+    padding: 0.375rem 0;
+    padding-inline: 0.75rem 0; /* also obeys rtl */
     border: 1px solid #888;
     border-radius: 0.375rem;
     display: flex;
